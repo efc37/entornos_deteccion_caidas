@@ -1,0 +1,224 @@
+{
+  "SEED": 42,
+  "URFD_BASE_URL": "https://fenix.ur.edu.pl/mkepski/ds/data",
+  "URFD_N_FALLS": 30,
+  "URFD_N_ADLS": 40,
+  "URFD_FPS": 30.0,
+  "LE2I_FPS": 25.0,
+  "POSE_MODEL": "yolov8n-pose.pt",
+  "POSE_CONF": 0.25,
+  "KP_CONF_MIN": 0.3,
+  "KP_NAMES": [
+    "nose",
+    "l_eye",
+    "r_eye",
+    "l_ear",
+    "r_ear",
+    "l_shoulder",
+    "r_shoulder",
+    "l_elbow",
+    "r_elbow",
+    "l_wrist",
+    "r_wrist",
+    "l_hip",
+    "r_hip",
+    "l_knee",
+    "r_knee",
+    "l_ankle",
+    "r_ankle"
+  ],
+  "N_KP": 17,
+  "NOSE": 0,
+  "L_SH": 5,
+  "R_SH": 6,
+  "L_HIP": 11,
+  "R_HIP": 12,
+  "L_KNEE": 13,
+  "R_KNEE": 14,
+  "L_ANK": 15,
+  "R_ANK": 16,
+  "HEAD": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "LOWER_BODY": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "FLIP_PAIRS": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      15,
+      16
+    ]
+  ],
+  "SKELETON_EDGES": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "TARGET_FPS": 25.0,
+  "MAX_GAP_FRAMES": 12,
+  "WINDOW": 32,
+  "STRIDE_TRAIN": 4,
+  "STRIDE_STREAM": 2,
+  "MIN_FALL_FRAMES": 6,
+  "MAX_MISSING_FRAC": 0.5,
+  "LBL_NORMAL": 0,
+  "LBL_FALLING": 1,
+  "LBL_LYING_AFTER": 2,
+  "WIN_NEG": 0,
+  "WIN_POS": 1,
+  "WIN_IGNORE": -1,
+  "RULE_TORSO_ANGLE": 55.0,
+  "RULE_DESCENT_SPEED": 1.2,
+  "RULE_ASPECT": 1.0,
+  "RF_PARAMS": {
+    "n_estimators": 300,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "SVM_PARAMS": {
+    "C": 3.0,
+    "gamma": "scale",
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "DEEP": {
+    "hidden": 96,
+    "layers": 2,
+    "dropout": 0.3,
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "val_frac": 0.15,
+    "patience": 8
+  },
+  "AUG": {
+    "p_flip": 0.5,
+    "max_rot_deg": 15.0,
+    "scale": [
+      0.85,
+      1.15
+    ],
+    "p_joint_drop": 0.08,
+    "p_lower_occlusion": 0.15
+  },
+  "PROB_THRESHOLD": 0.5,
+  "PERSIST_K": 3,
+  "INACTIVITY_S": 2.0,
+  "DOWN_FRAC": 0.6,
+  "REFRACTORY_S": 8.0,
+  "EVENT_TOLERANCE_S": [
+    1.0,
+    4.0
+  ],
+  "CONFIRM_TIMEOUT_S": 30.0,
+  "OUT_OF_VIEW_S": 10.0
+}

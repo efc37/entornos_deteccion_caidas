@@ -77,7 +77,14 @@ Los datasets **no se incluyen** en el repositorio (licencias). Detalles en
 
 ## Ejecución
 
-Todo de una vez: `powershell -ExecutionPolicy Bypass -File scripts\run_all.ps1`
+Todo de una vez, en la misma ventana donde está activado el entorno (`conda activate caidas`):
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\scripts\run_all.ps1
+```
+
+No uséis `powershell -File ...`: abre otra sesión y conda vuelve a activar `base`.
 
 O paso a paso:
 
@@ -93,9 +100,9 @@ python -m src.experiments
 python -m src.train_baseline   --train urfd le2i --model rf
 python -m src.train_deep_model --train urfd le2i --arch gru
 
-# 4. Demostración del servicio (respuesta simulada: ok | ayuda | ninguna)
+# 4. Demostración del servicio (respuesta simulada: ok | ayuda | ninguna | todas)
 python -m src.service.demo_service --model results/models/gru_urfd+le2i.pt `
-       --seq data/skeletons/urfd/fall-01.npz data/skeletons/urfd/adl-01.npz --respuesta ninguna
+       --seq data/skeletons/urfd/fall-01.npz data/skeletons/urfd/adl-01.npz --respuesta todas
 #    en directo con la webcam (los fotogramas se descartan):
 python -m src.service.demo_service --model results/models/gru_urfd+le2i.pt --webcam 0
 ```
@@ -127,9 +134,51 @@ Comparación: **método base** (reglas, Random Forest, SVM sobre features) frent
 
 ## Resultados
 
-*Pendiente de ejecutar con los datos reales.* Tras `python -m src.experiments`, las
-tablas quedan en [`results/summary.md`](results/summary.md) y las figuras para el póster
-en `results/figures/`.
+Ejecución con URFD (70 secuencias) y Le2i (127 secuencias anotadas, 4 escenas) en una
+RTX 5070 Laptop. Tablas completas en [`results/summary.md`](results/summary.md) y figuras
+en [`results/figures/`](results/figures/).
+
+**F1 por ventana** (umbral 0,5; en CV, predicciones de todas las particiones de prueba)
+
+| Modelo | URFD (CV) | Le2i (por escena) | URFD → Le2i | Le2i → URFD |
+|---|---|---|---|---|
+| Reglas (sin entrenamiento) | 0,54 | 0,81 | 0,81 | 0,54 |
+| Random Forest | 0,83 | 0,89 | 0,66 | 0,59 |
+| SVM | 0,84 | 0,88 | 0,78 | 0,56 |
+| **GRU (con aumento)** | 0,78 | 0,88 | **0,83** | **0,63** |
+| GRU sin aumento | 0,85 | 0,83 | 0,58 | 0,50 |
+| ST-GCN | 0,81 | 0,89 | 0,75 | 0,59 |
+
+**Por evento, URFD → Le2i, GRU** (96 caídas)
+
+| Decisión | Caídas detectadas | Falsas alarmas/h* | Latencia |
+|---|---|---|---|
+| Solo umbral | 95 % | 108 | 0,0 s |
+| + persistencia (3 ventanas) | 94 % | 49 | 0,2 s |
+| + confirmación de inactividad (2 s) | 91 % | 6,6 | 2,1 s |
+
+\* Extrapoladas a partir de ~18 min de actividad normal: útiles para comparar, no como cifra absoluta.
+
+Conclusiones principales:
+* Dentro de un mismo dataset los modelos entrenados rinden parecido (F1 0,78-0,89); la
+  variación entre escenas (±0,15) es mayor que la diferencia entre modelos. Home_02 es la
+  escena más difícil (F1 ≈ 0,5 en todos).
+* **Entre datasets** el rendimiento cae; la GRU con aumento de datos es la que mejor
+  generaliza (+25 puntos de F1 frente a la misma GRU sin aumento en URFD → Le2i).
+* La **confirmación de inactividad** reduce las falsas alarmas unas 15 veces con una pérdida
+  pequeña de sensibilidad. No basta cuando la actividad cotidiana termina tumbado
+  (Le2i → URFD: ~170 falsas alarmas/h).
+* Con las piernas ocultas en el 80 % de la ventana, GRU y ST-GCN mantienen F1 ≈ 0,77-0,80,
+  mientras que Random Forest y SVM caen a 0,07 y 0,00.
+* El esqueleto ocupa ~6 KB/s frente a ~1,6 MB/s del vídeo JPEG (≈260× menos); la pose
+  tarda ~8,5 ms/frame (≈118 fps).
+* YOLOv8-Pose pierde a la persona con frecuencia cuando está tumbada en el suelo; por eso
+  el servicio pregunta igualmente si la persona desaparece tras una posible caída.
+
+Demo del servicio (`results/demo/`, GRU entrenada solo con URFD sobre un vídeo de Le2i no
+visto): caída en `Home_01/video_1` (etiqueta 5,7-6,5 s) → posible caída a los 5,9 s →
+pregunta a los 7,9 s → cancelada / alerta según la respuesta; ningún evento en la ADL
+`Coffee_room_02/video_66`.
 
 ## Privacidad
 

@@ -42,16 +42,38 @@ def iter_frames(source: Path, half: str = "auto"):
             if img is not None:
                 yield img
         return
+    for frame in _read_video(source):
+        h, w = frame.shape[:2]
+        # Los mp4 de URFD pueden mostrar profundidad y RGB lado a lado
+        if half != "none" and w >= 1.9 * h:
+            frame = frame[:, w // 2:] if half in ("auto", "right") else frame[:, : w // 2]
+        yield frame
+
+
+def _read_video(source: Path):
+    """Decodifica SOLO la pista de vídeo con FFmpeg (imageio-ffmpeg).
+
+    Algunos .avi de Le2i incluyen una pista de audio MP3 corrupta que hace fallar
+    al lector de OpenCV ("mp3float Header missing" y cierre del proceso). Si
+    imageio-ffmpeg no está instalado se usa OpenCV como alternativa."""
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        imageio_ffmpeg = None
+    if imageio_ffmpeg is not None:
+        gen = imageio_ffmpeg.read_frames(str(source), pix_fmt="bgr24",
+                                         output_params=["-map", "0:v:0", "-an"])
+        meta = next(gen)
+        w, h = meta["size"]
+        for buf in gen:
+            yield np.frombuffer(buf, np.uint8).reshape(h, w, 3).copy()
+        return
     cap = cv2.VideoCapture(str(source))
     try:
         while True:
             ok, frame = cap.read()
             if not ok:
                 break
-            h, w = frame.shape[:2]
-            # Los mp4 de URFD pueden mostrar profundidad y RGB lado a lado
-            if half != "none" and w >= 1.9 * h:
-                frame = frame[:, w // 2:] if half in ("auto", "right") else frame[:, : w // 2]
             yield frame
     finally:
         cap.release()
@@ -167,4 +189,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import os
+    import sys
     main()
+    # En Windows, PyTorch/CUDA puede fallar al cerrar el intérprete aunque todo haya
+    # terminado bien; se sale explícitamente para devolver el código 0.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

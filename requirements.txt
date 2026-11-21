@@ -6,6 +6,7 @@
 torch>=2.1
 ultralytics>=8.1          # YOLOv8-Pose (descarga yolov8n-pose.pt la primera vez)
 opencv-python>=4.8
+imageio-ffmpeg>=0.4.9   # lectura robusta de los .avi de Le2i (incluye FFmpeg)
 numpy>=1.24
 pandas>=2.0
 scikit-learn>=1.3

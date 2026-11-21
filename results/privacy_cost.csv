@@ -1,0 +1,11 @@
+dataset,representation,bytes_per_s,info
+urfd,Vídeo RGB sin comprimir,27648000.0,"Identidad (cara, ropa), hogar, otras personas, actividad"
+urfd,Vídeo RGB (JPEG q=90),1616900.9523809524,Igual que el anterior
+urfd,Esqueleto 2D (17 puntos),6120.0,"Postura, proporciones corporales y forma de andar (re-identificación posible)"
+urfd,Probabilidad + eventos,60.0,Solo hora y tipo de evento
+urfd,Tiempo de estimación de pose (ms/frame),,8.5 ms
+le2i,Vídeo RGB sin comprimir,5760000.0,"Identidad (cara, ropa), hogar, otras personas, actividad"
+le2i,Vídeo RGB (JPEG q=90),468269.11764705885,Igual que el anterior
+le2i,Esqueleto 2D (17 puntos),5100.0,"Postura, proporciones corporales y forma de andar (re-identificación posible)"
+le2i,Probabilidad + eventos,50.0,Solo hora y tipo de evento
+le2i,Tiempo de estimación de pose (ms/frame),,8.1 ms

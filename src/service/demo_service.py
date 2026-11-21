@@ -10,8 +10,10 @@ Modos:
         python -m src.service.demo_service --synthetic
 
 --respuesta simula lo que contesta la persona a "¿Se encuentra bien?":
-  ok (contesta 'estoy bien' a los 5 s) · ayuda (pide ayuda a los 3 s) · ninguna.
-Genera results/demo/<secuencia>_eventos.json y una figura con la línea temporal.
+  ok (contesta 'estoy bien' a los 5 s) · ayuda (pide ayuda a los 3 s) · ninguna ·
+  todas (ejecuta las tres; también se pueden indicar varias: --respuesta ok ayuda).
+Genera results/demo/<secuencia>_<respuesta>_eventos.json y su línea temporal (.png),
+de modo que cada escenario se guarda por separado.
 """
 from __future__ import annotations
 
@@ -39,14 +41,18 @@ def load_model(path: Path):
 def replay(service: FallService, seq: PreparedSeq, tail_s: float = C.CONFIRM_TIMEOUT_S + 2):
     for xy, cf in zip(seq.xy, seq.conf):
         service.push(xy, cf)
-    # tras el final de la grabación la persona sigue en la misma postura
+    # Tras el final de la grabación la persona sigue en la misma postura: se repite
+    # el último frame en que era visible (si el último frame no tiene detección,
+    # repetirlo simularía falsamente que la persona ha salido de plano).
+    visible = np.where(np.isfinite(seq.xy[..., 0]).any(axis=1))[0]
+    last = int(visible[-1]) if len(visible) else len(seq.xy) - 1
     for _ in range(int(tail_s * C.TARGET_FPS)):
         if service.state.value == "MONITORIZANDO" and service.frame > len(seq.xy) + C.INACTIVITY_S * C.TARGET_FPS:
             break
-        service.push(seq.xy[-1], seq.conf[-1])
+        service.push(seq.xy[last], seq.conf[last])
 
 
-def plot_timeline(service: FallService, seq: PreparedSeq, out: Path):
+def plot_timeline(service: FallService, seq: PreparedSeq, out: Path, resp: str | None = None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -78,7 +84,9 @@ def plot_timeline(service: FallService, seq: PreparedSeq, out: Path):
     for s in ["top", "right"]:
         ax.spines[s].set_visible(False)
     ax.legend(frameon=False, fontsize=8, loc="center left", bbox_to_anchor=(1.0, 0.5))
-    ax.set_title(f"Servicio en funcionamiento · {seq.seq_id}", loc="left", fontsize=10, pad=34)
+    sub = {"ok": "responde 'estoy bien'", "ayuda": "pide ayuda", "ninguna": "no responde"}.get(resp, "")
+    ax.set_title(f"Servicio en funcionamiento · {seq.seq_id}" + (f" · la persona {sub}" if sub else ""),
+                 loc="left", fontsize=10, pad=34)
     fig.tight_layout()
     fig.savefig(out, dpi=200)
     plt.close(fig)
@@ -114,7 +122,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", type=Path)
     ap.add_argument("--seq", type=Path, nargs="*", help="ficheros .npz de esqueleto")
-    ap.add_argument("--respuesta", choices=list(RESP), default="ninguna")
+    ap.add_argument("--respuesta", nargs="+", choices=list(RESP) + ["todas"], default=["ninguna"])
     ap.add_argument("--webcam", type=int, default=None)
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--out", type=Path, default=C.RESULTS_DIR / "demo")
@@ -138,21 +146,31 @@ def main() -> None:
                 rec = {k: (z[k].item() if z[k].ndim == 0 else z[k]) for k in z.files}
             test += prepare([rec])
 
+    respuestas = list(RESP) if "todas" in args.respuesta else list(dict.fromkeys(args.respuesta))
+
     if args.webcam is not None:
-        service = FallService(model, SmartHome(), responder=lambda t: RESP[args.respuesta])
+        service = FallService(model, SmartHome(), responder=lambda t: RESP[respuestas[0]])
         run_webcam(service, args.webcam, C.POSE_MODEL)
         service.save_log(args.out / "webcam_eventos.json")
         return
 
     for seq in test:
-        print(f"\n=== {seq.seq_id}  (caída real: {'sí' if seq.is_fall else 'no'}) ===")
-        service = FallService(model, SmartHome(), responder=lambda t: RESP[args.respuesta])
-        replay(service, seq)
-        name = seq.seq_id.replace("/", "__")
-        service.save_log(args.out / f"{name}_eventos.json")
-        plot_timeline(service, seq, args.out / f"{name}_linea_temporal.png")
+        for resp in respuestas:
+            print(f"\n=== {seq.seq_id}  (caída real: {'sí' if seq.is_fall else 'no'}) · respuesta: {resp} ===")
+            service = FallService(model, SmartHome(), responder=lambda t, r=resp: RESP[r])
+            replay(service, seq)
+            name = f"{seq.seq_id.replace('/', '__')}_{resp}"
+            service.save_log(args.out / f"{name}_eventos.json")
+            plot_timeline(service, seq, args.out / f"{name}_linea_temporal.png", resp)
     print(f"\nRegistros y figuras en {args.out}")
 
 
 if __name__ == "__main__":
+    import os
+    import sys
     main()
+    # En Windows, PyTorch/CUDA puede fallar al cerrar el intérprete aunque todo haya
+    # terminado bien; se sale explícitamente para devolver el código 0.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

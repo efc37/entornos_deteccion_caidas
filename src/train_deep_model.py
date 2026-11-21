@@ -150,4 +150,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import os
+    import sys
     main()
+    # En Windows, PyTorch/CUDA puede fallar al cerrar el intérprete aunque todo haya
+    # terminado bien; se sale explícitamente para devolver el código 0.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
