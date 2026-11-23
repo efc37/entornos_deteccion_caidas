@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Póster · Detección de caídas</title>
+<style>
+@page { size: 420mm 594mm; margin: 0; }
+:root{
+  --brand:#0a49b0; --brand-d:#072f73; --tint:#eaf1fc; --tint2:#f4f7fd;
+  --ink:#111318; --ink2:#454b57; --line:#c9d6ee; --warn:#c0392b;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:#fff;}
+body{width:420mm; height:594mm; font-family:"Poppins",sans-serif; color:var(--ink);
+  font-size:11.8pt; line-height:1.34; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.page{width:420mm; height:594mm; padding:9mm 12mm 8mm; display:flex; flex-direction:column; gap:3.4mm; overflow:hidden;}
+.cond{font-family:"TeX Gyre Heros Cn","Poppins",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.02em;}
+b,strong{font-weight:600;}
+/* ---------- cabecera ---------- */
+header{display:grid; grid-template-columns:1fr 100mm; gap:7mm; align-items:stretch;}
+.title h1{font-size:66pt; line-height:.9; color:var(--brand);}
+.title .sub{font-size:21pt; line-height:1.05; color:var(--brand-d); margin:1.6mm 0 3.2mm;}
+.problem{background:var(--brand); color:#fff; border-radius:4.5mm; padding:3.4mm 5.5mm; font-size:12.4pt; line-height:1.36;}
+.problem .tag{display:inline-block; background:#fff; color:var(--brand); border-radius:1.6mm; padding:0 2.4mm; font-size:10.4pt; font-weight:600; margin-right:2mm; letter-spacing:.03em;}
+.authors{border:1.1mm solid var(--brand); border-radius:4.5mm; padding:5mm 5.5mm 4mm; display:flex; flex-direction:column; justify-content:center; gap:2.6mm;}
+.authors .row{display:flex; gap:5mm; align-items:center;}
+.authors .names{font-size:19pt; line-height:1.12; color:var(--brand);}
+.authors .uni{font-size:12.4pt; color:var(--brand); letter-spacing:.06em; border-top:.5mm solid var(--line); padding-top:2.2mm; text-align:center; font-weight:500;}
+.authors .course{font-size:10.4pt; color:var(--ink2); text-align:center; margin-top:-1.4mm;}
+/* ---------- cifras clave ---------- */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:4mm;}
+.stat{background:var(--tint); border-radius:3.5mm; padding:2.6mm 4mm; display:flex; gap:3.2mm; align-items:center;}
+.stat .n{font-size:27pt; line-height:1; color:var(--brand); white-space:nowrap;}
+.stat .t{font-size:10.4pt; line-height:1.24;}
+/* ---------- cajas ---------- */
+.box{border:.7mm solid var(--brand); border-radius:4mm; overflow:hidden; display:flex; flex-direction:column; background:#fff; min-height:0;}
+.box > h2{display:flex; align-items:center; gap:2.6mm; padding:1.8mm 4mm 1.8mm 2.2mm; border-bottom:.7mm solid var(--brand); font-size:17.5pt; color:var(--brand-d); flex:none;}
+.box > h2 .ic{width:8.6mm; height:8.6mm; border-radius:1.8mm; background:var(--brand); display:flex; align-items:center; justify-content:center; flex:none;}
+.box > h2 .ic svg{width:5.6mm; height:5.6mm; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.box > .body{padding:2.8mm 4mm 3mm; display:flex; flex-direction:column; gap:2.2mm; flex:1;}
+.box > .body.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:5mm;}
+.box > .body.exp{display:grid; grid-template-columns:126mm 1fr; gap:5mm;}
+h3{font-size:11.8pt; font-weight:600; color:var(--brand); margin-bottom:.5mm;}
+ul{padding-left:4.2mm;} li{margin:.35mm 0;} li::marker{color:var(--brand);}
+.small{font-size:10.5pt; line-height:1.3;}
+.muted{color:var(--ink2);}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:5mm;}
+/* pipeline */
+.flow{display:flex; align-items:stretch;}
+.step{flex:1; background:var(--tint); border-radius:2.2mm; padding:1.5mm 1.2mm; text-align:center; font-size:9.6pt; line-height:1.18; display:flex; flex-direction:column; justify-content:center;}
+.step b{display:block; font-size:10.2pt; color:var(--brand-d);}
+.step.dark{background:var(--brand); color:#fff;} .step.dark b{color:#fff;}
+.step.ask{background:#efe8fd;} .step.ask b{color:#5a2aa8;}
+.arrow{flex:none; width:4.4mm; display:flex; align-items:center; justify-content:center;}
+.arrow i{display:block; width:0; height:0; border-top:1.5mm solid transparent; border-bottom:1.5mm solid transparent; border-left:2.2mm solid var(--brand);}
+.edge{border:.5mm dashed var(--brand); border-radius:3mm; padding:3.2mm 2mm 2mm; position:relative; margin-top:2.6mm;}
+.edge .lab{position:absolute; top:-2.9mm; left:4mm; background:#fff; padding:0 1.5mm; font-size:9.4pt; color:var(--brand); font-weight:600;}
+/* tablas */
+table{border-collapse:collapse; width:100%; font-size:10.1pt; line-height:1.22;}
+th,td{padding:.9mm 1.6mm; text-align:left; vertical-align:top; border-bottom:.3mm solid #dfe5f1;}
+thead th{background:var(--brand); color:#fff; font-weight:600;}
+tbody th{font-weight:600; color:var(--brand-d); white-space:nowrap;}
+td.num, th.num{text-align:right; font-variant-numeric:tabular-nums;}
+tr.prop td, tr.prop th{background:var(--tint2);}
+.best{font-weight:700; color:var(--brand);}
+/* figuras */
+figure{display:flex; flex-direction:column; gap:.6mm; min-width:0;}
+figure img{width:100%; display:block;}
+figcaption{font-size:10.3pt; line-height:1.26;}
+figcaption b{color:var(--brand-d);}
+.take{border-left:1.1mm solid var(--brand); background:var(--tint2); padding:1.4mm 2.6mm; font-size:10.4pt; line-height:1.28;}
+.figs{display:grid; grid-template-columns:1fr 1fr; gap:2.6mm 5mm; min-width:0;}
+.int{display:grid; grid-template-columns:1fr 1fr; gap:4mm;}
+.pending{border:.7mm dashed var(--brand); border-radius:4mm; padding:2.4mm 5mm; display:flex; align-items:center; gap:5mm; background:var(--tint2);}
+.pending .cond{font-size:16pt; color:var(--brand-d);}
+.refs{border:.7mm solid var(--brand); border-radius:4mm; padding:2.6mm 5mm; display:flex; align-items:center; gap:5mm; background:var(--tint2);}
+.refs .qr{width:25mm; height:25mm; flex:none; background:#fff; border-radius:1.5mm;}
+.refs-text{flex:1; display:flex; flex-direction:column; gap:1mm;}
+.refs-title{font-size:16pt; color:var(--brand-d);}
+.refs .url{color:var(--brand); font-weight:500;}
+.refs-side{width:62mm; flex:none; border-left:.4mm solid var(--line); padding-left:4mm; font-size:9.6pt;}
+footer{display:flex; justify-content:space-between; font-size:9pt; color:var(--ink2); margin-top:-1.8mm;}
+.stack{display:flex; flex-direction:column; gap:2.2mm;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ======================= CABECERA ======================= -->
+<header>
+  <div class="title">
+    <h1 class="cond">Detección de caídas</h1>
+    <div class="sub cond">mediante visión por computador para una casa que te cuida</div>
+    <div class="problem"><span class="tag">PROBLEMA AAL</span>
+      Las caídas son la <b>2.ª causa de muerte por lesión no intencionada</b>: ≈842 000 muertes en 2023, el 71 % en mayores de 60 años (OMS).
+      Si la persona vive sola, cada minuto en el suelo agrava las consecuencias.
+      <b>Objetivo:</b> detectar caídas en casa sin dispositivos que llevar puestos, con pocas falsas alarmas y sin guardar imágenes.</div>
+  </div>
+  <div class="authors">
+    <div class="row">
+      <svg width="19mm" height="15mm" viewBox="0 0 64 50" fill="#0a49b0"><path d="M32 2 2 16l30 14 24-11.2V34h4V16z"/><path d="M14 25v11c0 5 8 10 18 10s18-5 18-10V25l-18 8.4z"/></svg>
+      <div class="names cond">Joël Expósito<br>Elena Fernández<br>Alejandro Operé</div>
+    </div>
+    <div class="uni">UNIVERSIDAD DE ALICANTE</div>
+    <div class="course">Entornos Inteligentes · Práctica 3 · Grupo 3 · Trabajo 17</div>
+  </div>
+</header>
+
+<!-- ======================= CIFRAS CLAVE ======================= -->
+<section class="stats">
+  <div class="stat"><div class="n cond">0,83</div><div class="t"><b>F1 en un dataset nunca visto</b> (URFD → Le2i) con GRU + aumento de datos; 0,58 sin aumento</div></div>
+  <div class="stat"><div class="n cond">÷16</div><div class="t"><b>falsas alarmas</b> (108 → 6,6 /h) al confirmar inactividad, detectando el 91 % de las caídas</div></div>
+  <div class="stat"><div class="n cond">0,80</div><div class="t"><b>F1 con las piernas ocultas</b> (ST-GCN; GRU 0,77) frente a 0,07 del Random Forest</div></div>
+  <div class="stat"><div class="n cond">≈260×</div><div class="t"><b>menos datos</b> que el vídeo: esqueleto 6 KB/s frente a 1,6 MB/s (JPEG)</div></div>
+</section>
+
+<!-- ======================= PROPUESTA + DATASET ======================= -->
+<section class="row2">
+  <div class="box">
+    <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>Propuesta de solución</h2>
+    <div class="body">
+      <div>
+        <h3>Objetivos</h3>
+        <p class="small">Detectar caídas con <b>una cámara</b>, sin <i>wearables</i>, distinguiéndolas de sentarse, tumbarse o agacharse, y <b>generalizar a casas y cámaras nuevas</b> con pocas falsas alarmas.</p>
+      </div>
+      <div>
+        <h3>Funcionamiento del servicio</h3>
+        <div class="edge"><span class="lab">TODO EN LOCAL · la imagen se descarta tras estimar la pose</span>
+          <div class="flow">
+            <div class="step"><b>Cámara</b>RGB</div><div class="arrow"><i></i></div>
+            <div class="step"><b>YOLOv8n-Pose</b>8,5 ms/frame</div><div class="arrow"><i></i></div>
+            <div class="step"><b>Esqueleto</b>17 puntos</div><div class="arrow"><i></i></div>
+            <div class="step"><b>Ventana</b>1,3 s · 25 fps</div><div class="arrow"><i></i></div>
+            <div class="step dark"><b>GRU</b>p(caída)</div>
+          </div>
+          <div class="flow" style="margin-top:1.8mm">
+            <div class="step"><b>Persistencia</b>3 ventanas ≥ 0,5</div><div class="arrow"><i></i></div>
+            <div class="step"><b>¿Sigue en el suelo?</b>2 s</div><div class="arrow"><i></i></div>
+            <div class="step ask"><b>«¿Se encuentra bien?»</b>altavoz</div><div class="arrow"><i></i></div>
+            <div class="step dark"><b>Aviso</b>contacto de confianza</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Decisiones de diseño</h3>
+        <ul class="small">
+          <li><b>Esqueleto, no píxeles:</b> independiente del fondo y la luz, ligero y más privado.</li>
+          <li><b>Modelo temporal:</b> caer es un <i>cambio rápido</i> de postura; estar tumbado es un <i>estado</i>.</li>
+          <li><b>Normalizar</b> (cadera, torso) y <b>remuestrear a 25 fps</b> para comparar cámaras distintas.</li>
+          <li><b>Preguntar antes de avisar:</b> la persona mantiene el control.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Dataset empleado</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th></th><th>URFD</th><th>Le2i</th></tr></thead>
+        <tbody>
+          <tr><th>Procedencia</th><td>Univ. de Rzeszów (Polonia)</td><td>ImViA, Univ. de Bourgogne (Francia)</td></tr>
+          <tr><th>Secuencias</th><td>30 caídas + 40 ADL · 1 sala</td><td>96 caídas + 31 ADL · 4 escenas</td></tr>
+          <tr><th>Cámara</th><td>Kinect RGB 640×480, 30 fps</td><td>RGB 320×240, 25 fps</td></tr>
+          <tr><th>Etiquetas</th><td>Por frame: de pie / cayendo / suelo</td><td>Frame de inicio y fin de la caída</td></tr>
+          <tr><th>Ventanas</th><td>1 788 (245 de caída)</td><td>7 387 (999 de caída)</td></tr>
+          <tr><th>Desbalance</th><td colspan="2">≈ 1 : 6 (caída : no caída) · caídas simuladas por actores jóvenes</td></tr>
+          <tr><th>Permisos</th><td>CC BY-NC-SA 4.0</td><td>Sin licencia explícita: uso académico citando el original</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <h3>Selección y preparación</h3>
+        <ul class="small">
+          <li>URFD: <b>cámara frontal</b>; Le2i: vídeos anotados (sin Office ni Lecture room).</li>
+          <li>Pose → puntos con confianza &lt; 0,3 descartados → huecos cortos interpolados → <b>25 fps</b>.</li>
+          <li>Ventanas de 32 frames: <b>caída</b> si contienen ≥ 6 frames de la transición.</li>
+          <li>Datos <b>no redistribuidos</b>: se descargan de la fuente oficial.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= METODOLOGÍA ======================= -->
+<section class="box">
+  <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3M7 15h10"/></svg></span>Metodología</h2>
+  <div class="body grid3">
+    <div>
+      <h3>Método base · 25 features por ventana</h3>
+      <ul class="small">
+        <li>Inclinación del tronco, bajada y velocidad de cabeza y cadera, relación alto/ancho…</li>
+        <li><b>Reglas</b> sin entrenar (2 de 3 umbrales), <b>Random Forest</b> y <b>SVM</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Propuesta · secuencia de esqueleto</h3>
+      <ul class="small">
+        <li>Entrada 32 frames × 17 puntos × (x, y, confianza, dx, dy).</li>
+        <li><b>GRU</b> causal (tiempo real) y <b>ST-GCN</b> (cuerpo como grafo); pérdida ponderada por el desbalance.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Mejora planteada · aumento de datos</h3>
+      <ul class="small">
+        <li>Volteo, rotación y escala → <b>otro punto de vista</b>; articulaciones perdidas y piernas ocultas → <b>muebles</b>.</li>
+        <li>Ablación: la misma GRU <b>con y sin</b> aumento.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXPERIMENTACIÓN ======================= -->
+<section class="box">
+  <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Experimentación</h2>
+  <div class="body exp">
+    <div class="stack">
+      <div>
+        <h3>Protocolo de entrenamiento y prueba</h3>
+        <ul class="small">
+          <li><b>URFD:</b> 5 particiones agrupadas por secuencia.</li>
+          <li><b>Le2i:</b> se deja fuera una escena entera cada vez.</li>
+          <li><b>Entre datasets:</b> entrenar en uno y probar en el otro, sin reajuste.</li>
+          <li><b>Por evento:</b> vídeo completo en <i>streaming</i> (paso 80 ms).</li>
+          <li>Un vídeo nunca está a la vez en entrenamiento y prueba; umbral fijo 0,5.</li>
+          <li><b>Métricas:</b> sensibilidad, especificidad, precisión, <b>F1</b>, AUC; por evento, <b>falsas alarmas/h</b> y latencia.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>F1 por ventana · base vs. propuesta</h3>
+        <table>
+          <thead><tr><th>Modelo</th><th class="num">URFD</th><th class="num">Le2i</th><th class="num">U→L</th><th class="num">L→U</th></tr></thead>
+          <tbody>
+            <tr><th>Reglas</th><td class="num">0,54</td><td class="num">0,81</td><td class="num">0,81</td><td class="num">0,54</td></tr>
+            <tr><th>Random Forest</th><td class="num">0,83</td><td class="num">0,89</td><td class="num">0,66</td><td class="num">0,59</td></tr>
+            <tr><th>SVM</th><td class="num">0,84</td><td class="num">0,88</td><td class="num">0,78</td><td class="num">0,56</td></tr>
+            <tr class="prop"><th>GRU + aumento</th><td class="num">0,78</td><td class="num">0,88</td><td class="num best">0,83</td><td class="num best">0,63</td></tr>
+            <tr class="prop"><th>GRU sin aumento</th><td class="num best">0,85</td><td class="num">0,83</td><td class="num">0,58</td><td class="num">0,50</td></tr>
+            <tr class="prop"><th>ST-GCN + aumento</th><td class="num">0,81</td><td class="num best">0,89</td><td class="num">0,75</td><td class="num">0,59</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin-top:.8mm">U→L / L→U: entrenar en un dataset y probar en el otro. Variación entre escenas de Le2i ≈ ±0,15.</p>
+      </div>
+      <div class="take small"><b>Dentro de un dataset no hay ganador claro</b> (0,78–0,89). La propuesta marca la diferencia <b>fuera de dominio</b>.</div>
+    </div>
+
+    <div class="figs">
+      <figure><img src="fig_aumento.svg" alt="">
+        <figcaption><b>① El aumento de datos es la clave para generalizar:</b> en casa cuesta 7 puntos de F1; en un dataset nuevo gana 25.</figcaption></figure>
+      <figure><img src="fig_falsas_alarmas.svg" alt="">
+        <figcaption><b>② Confirmar inactividad divide por 16 las falsas alarmas</b> (URFD → Le2i) a cambio de 4 puntos de sensibilidad y ~2 s de latencia.</figcaption></figure>
+      <figure><img src="fig_oclusion.svg" alt="">
+        <figcaption><b>③ Con las piernas tapadas</b> (un sofá), los modelos de secuencia aguantan; las features a mano, que dependen de cadera y tobillos, se hunden.</figcaption></figure>
+      <figure><img src="fig_escenas.svg" alt="">
+        <figcaption><b>④ Campo de visión:</b> en Home 2 todos fallan por igual: la escena pesa más que el modelo elegido.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= INTEGRACIÓN + LIMITACIONES ======================= -->
+<section style="display:grid; grid-template-columns:1.95fr 1fr; gap:5mm; min-height:0;">
+  <div class="box">
+    <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg></span>Integración en un entorno inteligente</h2>
+    <div class="body">
+      <p class="small"><b>Ejemplo de uso.</b> Carmen, 82 años, vive sola y resbala en el salón. El servicio comprueba 2 s que sigue en el suelo y pregunta por el altavoz: si dice «estoy bien», solo queda un registro local; si pide ayuda o no contesta en 30 s, se avisa a su hija con la hora del evento, <b>sin imágenes</b>.</p>
+      <figure><img src="fig_servicio.svg" alt="">
+        <figcaption><b>Demo con un vídeo de Le2i y la GRU entrenada solo con URFD</b> (nunca vio esta casa): posible caída a los 5,9 s, dentro de la caída real (5,7–6,6 s), y pregunta 2 s después.</figcaption></figure>
+      <div class="int">
+        <div>
+          <h3>Errores e incertidumbre</h3>
+          <ul class="small">
+            <li><b>Falso positivo:</b> persistencia + inactividad; si pregunta, la persona cancela.</li>
+            <li><b>Falso negativo</b> (lo más grave): priorizar sensibilidad; botón de respaldo.</li>
+            <li><b>Fuera de plano &gt; 10 s:</b> aviso; si es tras una posible caída, se pregunta.</li>
+            <li><b>Pose poco fiable</b> (&gt; 50 % sin persona): no hay alarma.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Privacidad y coste</h3>
+          <table>
+            <thead><tr><th>Representación</th><th class="num">Datos/s</th></tr></thead>
+            <tbody>
+              <tr><td>Vídeo RGB sin comprimir</td><td class="num">27,6 MB</td></tr>
+              <tr><td>Vídeo JPEG</td><td class="num">1,6 MB</td></tr>
+              <tr><td>Esqueleto (solo en RAM)</td><td class="num">6,1 KB</td></tr>
+              <tr><td>Eventos (lo único en disco)</td><td class="num">60 B</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top:.8mm">Quitar la imagen <b>no es anonimizar</b>: el esqueleto conserva forma de andar y proporciones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17.5v.5"/></svg></span>Limitaciones y trabajo futuro</h2>
+    <div class="body">
+      <div>
+        <h3>Limitaciones</h3>
+        <ul class="small">
+          <li><b>Caídas simuladas</b> por actores jóvenes; ninguna persona mayor.</li>
+          <li><b>Pocos sujetos:</b> URFD no identifica al actor, así que en su CV la misma persona puede estar en entrenamiento y prueba.</li>
+          <li><b>Falsas alarmas/h extrapoladas</b> de solo 5 min (URFD) y 18 min (Le2i) de actividad normal: sirven para comparar.</li>
+          <li><b>La pose se pierde en el suelo:</b> persona detectada en el 76 % de los frames tras caer, frente al 94 % en actividad normal.</li>
+          <li><b>Tumbarse a propósito</b> sigue confundiéndose: Le2i → URFD ≈ 170 falsas alarmas/h aun confirmando.</li>
+          <li>Una ejecución por modelo: diferencias de 2–3 puntos no son significativas.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trabajo futuro</h3>
+        <ul class="small">
+          <li>Grabaciones largas y reales con personas mayores.</li>
+          <li>Validación por sujeto, varias semillas e intervalos de confianza.</li>
+          <li>Contexto de la habitación (cama/sofá vs. suelo) o profundidad/térmica.</li>
+          <li>Despliegue en un mini PC y estudio de aceptación con usuarios.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= REFERENCIAS ======================= -->
+<section class="refs">
+  <img class="qr" src="qr_referencias.svg" alt="QR a las referencias">
+  <div class="refs-text">
+    <div class="cond refs-title">Referencias y fuentes de los datos</div>
+    <p class="small"><b>Escanea el QR</b> para ver la bibliografía completa, las fuentes de los datos y sus licencias: <span class="url">REFERENCIAS.md</span> en el repositorio del proyecto (<span class="url">github.com/efc37/entornos_deteccion_caidas</span>).</p>
+    <p class="small"><b>Datos:</b> URFD (Kwolek y Kepski, 2014; CC BY-NC-SA 4.0) · Le2i (Charfi et al., 2013; uso académico). <b>Principales:</b> Gaya-Morey et al. (2024) · Raza et al. (2025) · Yan et al. (2018) · Ultralytics YOLOv8 · OMS (2026).</p>
+  </div>
+</section>
+</div>
+</body>
+</html>

@@ -145,16 +145,5 @@ opcional y desactivable, y la persona decide los contactos.
 
 ## 8. Referencias
 
-* Alam, E., Sufian, A., Dutta, P., Leo, M. (2026). A Pose Landmark-Based Lightweight Human Fall-Detection Framework Using Spatiotemporal Features. *Information* 17(10), 976. https://doi.org/10.3390/info17100976
-* Alam, E., Sufian, A., Dutta, P., Leo, M. (2022). Vision-based human fall detection systems using deep learning: A review. *Computers in Biology and Medicine*. https://doi.org/10.1016/j.compbiomed.2022.105626
-* Benkaci, A., Sliman, L., Dellys, H. N. (2024). Vision-based Human Fall Detection Systems: A Review. *Procedia Computer Science* 241, 203–211. https://doi.org/10.1016/j.procs.2024.08.028
-* Benabdennour, A. et al. (2026). Real-Time Human Fall Detection From Video Using YOLOv11 With Pose Estimation. *IEEE Access* 14.
-* Charfi, I., Mitéran, J., Dubois, J., Atri, M., Tourki, R. (2013). Optimized spatio-temporal descriptors for real-time fall detection. *J. Electronic Imaging* 22(4), 041106.
-* Gaya-Morey, F. X., Manresa-Yee, C., Buades-Rubio, J. M. (2024). Deep learning for computer vision based activity recognition and fall detection of the elderly: a systematic review. *Applied Intelligence* 54, 8982–9007. https://doi.org/10.1007/s10489-024-05645-1
-* Keskes, O., Noumeir, R. (2021). Vision-based fall detection using ST-GCN. *IEEE Access* 9, 28224–28236.
-* Kwolek, B., Kepski, M. (2014). Human fall detection on embedded platform using depth maps and wireless accelerometer. *Comput. Methods Programs Biomed.* 117(3), 489–501.
-* Ramírez, H., Velastín, S. A., et al. (2021). Fall detection and activity recognition using human skeleton features. *IEEE Access* 9, 33532–33542.
-* Raza, A., Yousaf, M. H., Ahmad, W., Velastin, S. A., Viriri, S. (2025). Human fall detection using pose estimation: from traditional machine learning to vision transformers. *Eng. Appl. of AI* 143, 109809.
-* Yan, S., Xiong, Y., Lin, D. (2018). Spatial temporal graph convolutional networks for skeleton-based action recognition. *AAAI*.
-* Jocher, G. et al. Ultralytics YOLOv8. https://github.com/ultralytics/ultralytics
-* OMS. Falls (hoja informativa). https://www.who.int/news-room/fact-sheets/detail/falls
+La bibliografía completa, las fuentes de los datos y sus licencias están en
+[`REFERENCIAS.md`](../REFERENCIAS.md).

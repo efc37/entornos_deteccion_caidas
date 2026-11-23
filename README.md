@@ -188,6 +188,11 @@ pregunta a los 7,9 s → cancelada / alerta según la respuesta; ningún evento 
 * Quitar la imagen **no equivale a anonimizar**: el esqueleto conserva postura,
   proporciones y forma de andar. Ver la discusión en `docs/metodologia.md`.
 
+## Referencias
+
+Bibliografía principal, fuentes de los datos y licencias en [`REFERENCIAS.md`](REFERENCIAS.md)
+(es la página a la que lleva el código QR del póster). El póster está en [`poster/`](poster/).
+
 ## Licencia y citas
 
 Código bajo la licencia del repositorio (`LICENSE`). Los datos pertenecen a sus
