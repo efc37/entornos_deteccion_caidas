@@ -51,7 +51,7 @@ g = pd.read_csv(f"{R}/per_group_metrics.csv")
 # ---------------------------------------------------------------- A) aumento de datos
 prots = ["URFD (CV)", "Le2i (CV)", "URFD → Le2i", "Le2i → URFD"]
 plab = ["URFD", "Le2i", "URFD → Le2i", "Le2i → URFD"]
-fig, ax = plt.subplots(figsize=(122 * MM, 54 * MM))
+fig, ax = plt.subplots(figsize=(122 * MM, 50 * MM))
 x = np.arange(4)
 for k, (m, dx) in enumerate([("gru_noaug", -0.19), ("gru", 0.19)]):
     v = [w[(w.protocol == p) & (w.model == m)].f1.item() for p in prots]
@@ -77,7 +77,7 @@ sub = e[e.protocol == "URFD → Le2i"]
 models = ["rules", "rf", "svm", "stgcn", "gru"]
 levels = ["raw", "persist", "confirm"]
 lv_lab = ["Umbral", "+ persistencia", "+ inactividad"]
-fig, ax = plt.subplots(figsize=(122 * MM, 54 * MM))
+fig, ax = plt.subplots(figsize=(122 * MM, 50 * MM))
 bw = 0.16
 for i, m in enumerate(models):
     v = [sub[(sub.model == m) & (sub.level == lv)].false_alarms_per_hour.item() for lv in levels]
@@ -90,7 +90,7 @@ for j, r in enumerate(gv):
                 fontsize=10, color=BRAND, fontweight=600, ha="left", linespacing=1.1,
                 arrowprops=dict(arrowstyle="-", color=BRAND, lw=0.9))
 ax.set_xticks(np.arange(3), lv_lab)
-ax.set_ylabel("Falsas alarmas / h")
+ax.set_ylabel("Falsas alarmas/h")
 ax.set_ylim(0, 215)
 style(ax)
 h, l = ax.get_legend_handles_labels()
@@ -100,7 +100,7 @@ fig.savefig(f"{OUT}/fig_falsas_alarmas.svg")
 plt.close(fig)
 
 # ---------------------------------------------------------------- C) oclusión de piernas
-fig, ax = plt.subplots(figsize=(122 * MM, 54 * MM))
+fig, ax = plt.subplots(figsize=(122 * MM, 50 * MM))
 ends = []
 for m in ["stgcn", "gru", "rf", "svm"]:
     s = o[(o.kind == "lower") & (o.model == m)].sort_values("level")
@@ -114,7 +114,7 @@ for m, v in ends:
 ax.set_xlim(-3, 128)
 ax.set_xticks([0, 20, 40, 60, 80], ["0 %", "20 %", "40 %", "60 %", "80 %"])
 ax.set_xlabel("Fracción final de la ventana con las piernas ocultas")
-ax.set_ylabel("F1 (URFD, CV)")
+ax.set_ylabel("F1 (URFD)")
 ax.set_ylim(-0.03, 1.0)
 ax.set_yticks([0, .25, .5, .75, 1], ["0", "0,25", "0,5", "0,75", "1"])
 style(ax)
@@ -126,7 +126,7 @@ plt.close(fig)
 sc = g[g.protocol == "Le2i (CV)"]
 scenes = ["Coffee_room_01", "Coffee_room_02", "Home_01", "Home_02"]
 models = ["rules", "rf", "svm", "stgcn", "gru"]
-fig, ax = plt.subplots(figsize=(122 * MM, 54 * MM))
+fig, ax = plt.subplots(figsize=(122 * MM, 50 * MM))
 for i, m in enumerate(models):
     v = [sc[(sc.model == m) & (sc.group == s)].f1.item() for s in scenes]
     ax.bar(np.arange(4) + (i - 2) * bw, v, bw * 0.92, color=COL[m], label=LBL[m])
@@ -135,7 +135,7 @@ ax.annotate(f"≈ {mean_h2:.2f} en todos".replace(".", ","), xy=(3, 0.6), xytext
             fontsize=10.5, color="#c0392b", fontweight=600,
             arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.1))
 ax.set_xticks(np.arange(4), ["Coffee 1", "Coffee 2", "Home 1", "Home 2"])
-ax.set_ylabel("F1 (escena no vista)")
+ax.set_ylabel("F1")
 ax.set_ylim(0, 1.05)
 ax.set_yticks([0, .25, .5, .75, 1], ["0", "0,25", "0,5", "0,75", "1"])
 style(ax)

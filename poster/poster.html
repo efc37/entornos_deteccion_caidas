@@ -73,6 +73,10 @@ figcaption b{color:var(--brand-d);}
 .int{display:grid; grid-template-columns:1fr 1fr; gap:4mm;}
 .pending{border:.7mm dashed var(--brand); border-radius:4mm; padding:2.4mm 5mm; display:flex; align-items:center; gap:5mm; background:var(--tint2);}
 .pending .cond{font-size:16pt; color:var(--brand-d);}
+.final{display:grid; grid-template-columns:1.72fr 1fr; gap:5mm;}
+.concl{background:var(--brand); color:#fff; border-radius:4mm; padding:2.6mm 5mm 3mm;}
+.concl-title{font-size:16pt; margin-bottom:.8mm;}
+.concl ul{padding-left:4.4mm;} .concl li::marker{color:#fff;} .concl b{font-weight:600;}
 .refs{border:.7mm solid var(--brand); border-radius:4mm; padding:2.6mm 5mm; display:flex; align-items:center; gap:5mm; background:var(--tint2);}
 .refs .qr{width:25mm; height:25mm; flex:none; background:#fff; border-radius:1.5mm;}
 .refs-text{flex:1; display:flex; flex-direction:column; gap:1mm;}
@@ -120,8 +124,8 @@ footer{display:flex; justify-content:space-between; font-size:9pt; color:var(--i
     <h2 class="cond"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>Propuesta de solución</h2>
     <div class="body">
       <div>
-        <h3>Objetivos</h3>
-        <p class="small">Detectar caídas con <b>una cámara</b>, sin <i>wearables</i>, distinguiéndolas de sentarse, tumbarse o agacharse, y <b>generalizar a casas y cámaras nuevas</b> con pocas falsas alarmas.</p>
+        <h3>Punto de partida · estado del arte</h3>
+        <p class="small">De umbrales sobre la silueta y CNN sobre vídeo se ha pasado a <b>pose + modelo temporal</b> (LSTM/GRU, ST-GCN), ya en 67 de 151 trabajos (Gaya-Morey et al., 2024). <b>Huecos:</b> solo 19 evalúan con datos externos y 75 no tratan la privacidad. <b>Objetivo:</b> cubrirlos y generalizar a casas nuevas.</p>
       </div>
       <div>
         <h3>Funcionamiento del servicio</h3>
@@ -145,8 +149,7 @@ footer{display:flex; justify-content:space-between; font-size:9pt; color:var(--i
         <h3>Decisiones de diseño</h3>
         <ul class="small">
           <li><b>Esqueleto, no píxeles:</b> independiente del fondo y la luz, ligero y más privado.</li>
-          <li><b>Modelo temporal:</b> caer es un <i>cambio rápido</i> de postura; estar tumbado es un <i>estado</i>.</li>
-          <li><b>Normalizar</b> (cadera, torso) y <b>remuestrear a 25 fps</b> para comparar cámaras distintas.</li>
+          <li><b>Modelo temporal:</b> caer es un <i>cambio rápido</i>; estar tumbado, un <i>estado</i>.</li>
           <li><b>Preguntar antes de avisar:</b> la persona mantiene el control.</li>
         </ul>
       </div>
@@ -302,6 +305,7 @@ footer{display:flex; justify-content:space-between; font-size:9pt; color:var(--i
           <li><b>Falsas alarmas/h extrapoladas</b> de solo 5 min (URFD) y 18 min (Le2i) de actividad normal: sirven para comparar.</li>
           <li><b>La pose se pierde en el suelo:</b> persona detectada en el 76 % de los frames tras caer, frente al 94 % en actividad normal.</li>
           <li><b>Tumbarse a propósito</b> sigue confundiéndose: Le2i → URFD ≈ 170 falsas alarmas/h aun confirmando.</li>
+          <li><b>El esqueleto no es anónimo:</b> la forma de andar y las proporciones permiten reidentificar a la persona; por eso no se guarda ni sale de casa.</li>
           <li>Una ejecución por modelo: diferencias de 2–3 puntos no son significativas.</li>
         </ul>
       </div>
@@ -318,13 +322,23 @@ footer{display:flex; justify-content:space-between; font-size:9pt; color:var(--i
   </div>
 </section>
 
-<!-- ======================= REFERENCIAS ======================= -->
-<section class="refs">
-  <img class="qr" src="qr_referencias.svg" alt="QR a las referencias">
-  <div class="refs-text">
-    <div class="cond refs-title">Referencias y fuentes de los datos</div>
-    <p class="small"><b>Escanea el QR</b> para ver la bibliografía completa, las fuentes de los datos y sus licencias: <span class="url">REFERENCIAS.md</span> en el repositorio del proyecto (<span class="url">github.com/efc37/entornos_deteccion_caidas</span>).</p>
-    <p class="small"><b>Datos:</b> URFD (Kwolek y Kepski, 2014; CC BY-NC-SA 4.0) · Le2i (Charfi et al., 2013; uso académico). <b>Principales:</b> Gaya-Morey et al. (2024) · Raza et al. (2025) · Yan et al. (2018) · Ultralytics YOLOv8 · OMS (2026).</p>
+<!-- ======================= CONCLUSIONES + REFERENCIAS ======================= -->
+<section class="final">
+  <div class="concl">
+    <div class="cond concl-title">Conclusiones</div>
+    <ul class="small">
+      <li><b>Para una casa nueva: GRU + aumento de datos + confirmación de inactividad.</b> Mejor F1 con un dataset no visto (0,83), robusta a oclusiones (0,77) y 6,6 falsas alarmas/h.</li>
+      <li><b>Random Forest y SVM</b> rinden igual con la misma cámara (0,83–0,89), pero se hunden con otra cámara (RF 0,66) o con muebles delante (0,07).</li>
+      <li><b>Las falsas alarmas dependen más de la decisión temporal</b> (persistencia + confirmación) que del modelo elegido.</li>
+    </ul>
+  </div>
+  <div class="refs">
+    <img class="qr" src="qr_referencias.svg" alt="QR a las referencias">
+    <div class="refs-text">
+      <div class="cond refs-title">Referencias y datos</div>
+      <p class="small"><b>Escanea el QR:</b> bibliografía completa, fuentes de los datos y licencias (<span class="url">REFERENCIAS.md</span> en el repositorio <span class="url">github.com/efc37/<wbr>entornos_deteccion_caidas</span>).</p>
+      <p class="small"><b>Datos:</b> URFD (CC BY-NC-SA 4.0) · Le2i (uso académico).</p>
+    </div>
   </div>
 </section>
 </div>
