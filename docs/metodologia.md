@@ -5,7 +5,8 @@ Este documento recoge las decisiones del proyecto y sirve de base para el póste
 ## 1. Problema AAL
 
 Las caídas son una de las principales causas de lesión y pérdida de autonomía en
-personas mayores: la OMS estima unas 684 000 muertes anuales por caídas en el mundo.
+personas mayores: según la OMS, las caídas causaron unas 842 000 muertes en 2023 (el 71 % en
+mayores de 60 años) y son la segunda causa de muerte por lesión no intencionada.
 Cuando la persona vive sola, el tiempo hasta recibir ayuda condiciona las
 consecuencias. El servicio debe **detectar posibles caídas en una habitación y
 diferenciarlas de actividades cotidianas** (sentarse, tumbarse, agacharse). También
@@ -29,10 +30,10 @@ de una cámara instalada en casa.
 * Trabajos recientes sobre esqueleto: ST-GCN para caídas (Keskes y Noumeir, 2021), rasgos
   de esqueleto con cámara RGB (Ramírez et al., 2021), transformers sobre pose (Raza et
   al., 2025), YOLOv11-Pose más un transformer compacto con validación en Le2i sin reajuste
-  (Benabdennour et al., 2026), y un método ligero y trazable con YOLO12n y MediaPipe con
+  (BenAbdennour et al., 2026), y un método ligero y trazable con YOLO12n y MediaPipe con
   reglas de anulación para reducir falsas alarmas, sin entrenamiento (Alam et al., 2026).
-* Huecos que atacamos: (1) **generalización entre datasets** (pocos trabajos la
-  evalúan), (2) **falsas alarmas medidas por evento y por hora**, no solo la exactitud
+* Huecos que atacamos: (1) **generalización entre datasets** (solo 19 de los 151 trabajos
+  evalúan con datos externos), (2) **falsas alarmas medidas por evento y por hora**, no solo la exactitud
   por clip, y (3) **privacidad cuantificada** y no solo afirmada.
 
 ## 3. Propuesta de solución
@@ -75,9 +76,9 @@ Cámara ─► YOLOv8n-Pose (local) ─► esqueleto 17 puntos ─► ventanas d
 | | URFD | Le2i |
 |---|---|---|
 | Procedencia | Univ. de Rzeszów (Polonia) | Le2i/ImViA, Univ. de Bourgogne (Francia) |
-| Secuencias | 30 caídas + 40 ADL (cámara frontal) | 191 vídeos (los anotados) |
+| Secuencias | 30 caídas + 40 ADL (cámara frontal) | 127 vídeos anotados usados: 96 caídas + 31 ADL (de 191 en total) |
 | Sensor | Kinect RGB 640×480, 30 fps (también profundidad e IMU) | RGB 320×240, 25 fps |
-| Escenario | Laboratorio / habitación, 5 actores | 4 escenarios reales: Home, Coffee room, Office, Lecture room |
+| Escenario | Laboratorio / habitación, 5 actores | 4 escenarios usados: Coffee room 1-2 y Home 1-2 (Office y Lecture room no traen anotación en la copia usada) |
 | Etiquetas | Por frame: no tumbado / cayendo / tumbado | Frame de inicio y fin de la caída |
 | Licencia | CC BY-NC-SA 4.0 (no comercial) | Sin licencia explícita; uso académico citando el original |
 
@@ -143,7 +144,24 @@ la forma de andar y las proporciones corporales, que pueden permitir reidentific
 una persona. Por eso el esqueleto tampoco se almacena ni se envía. El servicio es
 opcional y desactivable, y la persona decide los contactos.
 
-## 8. Referencias
+## 8. Resultados y conclusiones
+
+Resultados completos en [`results/summary.md`](../results/summary.md) y resumen en el
+[`README`](../README.md#resultados). Conclusiones:
+
+* **Qué modelo usar en una casa nueva: GRU + aumento de datos + confirmación de
+  inactividad.** Es la que mejor generaliza (F1 0,83 en URFD → Le2i y 0,63 en Le2i → URFD),
+  aguanta las oclusiones de piernas (0,77) y, con la confirmación, deja 6,6 falsas
+  alarmas/h detectando el 91 % de las caídas.
+* **Random Forest y SVM** rinden igual dentro de la misma cámara (0,83-0,89) y son más
+  ligeros e interpretables, pero se hunden con otra cámara (RF 0,66) o con oclusiones (0,07).
+* **ST-GCN** es tan robusta a oclusiones como la GRU (0,80), pero generaliza peor (0,75) y
+  deja más falsas alarmas (23/h con confirmación).
+* **Las reglas** solo sirven como referencia sin datos (0,81 en Le2i, 0,54 en URFD).
+* **Las falsas alarmas dependen más de la decisión temporal** (persistencia + confirmación)
+  que del modelo; y la escena (Home 2, F1 ≈ 0,5 en todos) pesa más que el modelo elegido.
+
+## 9. Referencias
 
 La bibliografía completa, las fuentes de los datos y sus licencias están en
 [`REFERENCIAS.md`](../REFERENCIAS.md).

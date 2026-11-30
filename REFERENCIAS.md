@@ -83,19 +83,16 @@ Los datasets **no se redistribuyen** en este repositorio; cada uno se descarga d
    2021. https://doi.org/10.1109/ACCESS.2021.3061626
 9. O. Keskes y R. Noumeir, «Vision-Based Fall Detection Using ST-GCN», *IEEE Access*, vol. 9, 2021.
 10. «Real-Time Fall Detection for the Elderly in Home Settings Using a Vision-Based YOLOv8-Pose
-    Model», *Journal of Al-Qadisiyah for Computer Science and Mathematics*.
+    Model», *Journal of Al-Qadisiyah for Computer Science and Mathematics* (Universidad de
+    Al-Qadisiyah; ISSN 2521-3504). Acceso abierto (CC BY 4.0), consultado el 30/11/2026.
     https://jqcsm.qu.edu.iq/index.php/journalcm/article/view/2425
-    *(autores, volumen y año por completar desde la página del artículo)*
-11. Artículo de *Engineering Applications of Artificial Intelligence* consultado durante la
-    investigación: https://www.sciencedirect.com/science/article/pii/S0952197625035389
-    *(título y autores por completar desde la página del artículo)*
 
 ## 5. Modelos y métodos utilizados
 
-12. S. Yan, Y. Xiong y D. Lin, «Spatial Temporal Graph Convolutional Networks for Skeleton-Based
+11. S. Yan, Y. Xiong y D. Lin, «Spatial Temporal Graph Convolutional Networks for Skeleton-Based
     Action Recognition», *AAAI Conference on Artificial Intelligence*, 2018.
     https://arxiv.org/abs/1801.07455 → base de nuestra ST-GCN.
-13. K. Cho et al., «Learning Phrase Representations using RNN Encoder-Decoder for Statistical
+12. K. Cho et al., «Learning Phrase Representations using RNN Encoder-Decoder for Statistical
     Machine Translation», *EMNLP*, 2014. https://arxiv.org/abs/1406.1078 → unidad GRU.
 
 ## 6. Software
@@ -115,6 +112,6 @@ Los datasets **no se redistribuyen** en este repositorio; cada uno se descarga d
 |---|---|
 | Problema AAL (cifras de caídas) | OMS (§2) |
 | Estado del arte y huecos (generalización, privacidad, falsas alarmas) | 1–4 |
-| Elección de pose + modelo temporal | 5–10, 12, 13 |
+| Elección de pose + modelo temporal | 5–12 |
 | Datos, permisos y limitaciones | URFD y Le2i (§1) |
 | Estimación de pose, modelos y métricas | §6 |

@@ -1,7 +1,8 @@
 # Python >= 3.10
 # IMPORTANTE (GPU NVIDIA): instale PyTorch con CUDA ANTES que el resto, p. ej.:
-#   pip install torch --index-url https://download.pytorch.org/whl/cu121
-# (elija la versión de CUDA en https://pytorch.org/get-started/locally/).
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# (cu128 o superior para GPU RTX 50xx; cu121/cu124 para GPU anteriores;
+#  ver https://pytorch.org/get-started/locally/).
 # Si se instala primero ultralytics, pip puede traer la versión de PyTorch solo-CPU.
 torch>=2.1
 ultralytics>=8.1          # YOLOv8-Pose (descarga yolov8n-pose.pt la primera vez)

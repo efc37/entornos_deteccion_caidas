@@ -41,25 +41,32 @@ referencias) está en [`docs/metodologia.md`](docs/metodologia.md).
 │       ├── fall_service.py     máquina de estados del servicio
 │       └── demo_service.py     demo sobre secuencias o con webcam
 ├── tests/test_pipeline.py      pruebas automáticas
-├── docs/metodologia.md         justificación y base del póster
+├── docs/metodologia.md         justificación, resultados y conclusiones
 ├── data/README.md              origen de los datos y licencias
-└── results/                    tablas (csv, summary.md) y figuras generadas
+├── results/                    tablas (csv, summary.md) y figuras generadas
+├── poster/                     póster A2 (PDF + fuente HTML + figuras)
+└── REFERENCIAS.md              bibliografía y fuentes de datos (enlazado por el QR del póster)
 ```
 
 ## Instalación (Windows, GPU NVIDIA)
 
+Con Anaconda/Miniconda (como se ejecutó el proyecto):
+
 ```powershell
 cd entornos_deteccion_caidas
-python -m venv .venv
-.venv\Scripts\activate
-# 1) PyTorch con CUDA PRIMERO (versión de CUDA según https://pytorch.org/get-started/locally/)
-pip install torch --index-url https://download.pytorch.org/whl/cu121
+conda create -n caidas python=3.11 -y
+conda activate caidas
+# 1) PyTorch con CUDA PRIMERO. GPU RTX 50xx (Blackwell): cu128 o superior;
+#    GPU anteriores: cu121/cu124 (ver https://pytorch.org/get-started/locally/)
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 # 2) Resto de dependencias
 pip install -r requirements.txt
 # 3) Comprobación
 python -c "import torch; print(torch.cuda.is_available())"   # debe imprimir True
 python -m pytest -q                                          # pruebas con datos sintéticos
 ```
+
+También vale un `venv` normal (`python -m venv .venv` y `.venv\Scripts\activate`).
 
 ## Datos
 
@@ -71,8 +78,9 @@ Los datasets **no se incluyen** en el repositorio (licencias). Detalles en
    python scripts/download_urfd.py            # o:  --format mp4   (más ligero)
    ```
 2. **Le2i**: la web oficial (https://imvia.ube.fr/?p=346) no tiene ahora enlace activo.
-   Descargad una copia pública (p. ej. Kaggle, "Le2i fall detection") y descomprimidla
-   en `data/raw/le2i/`. El código localiza solo los vídeos y sus `Annotation_files`.
+   Se usó la copia de Kaggle `tuyenldvn/falldataset-imvia`, copiada en `data/raw/le2i/`
+   (comando en [`data/README.md`](data/README.md)). El código localiza solo los vídeos y
+   sus `Annotation_files`.
 3. Comprobación: `python -m src.datasets --check`
 
 ## Ejecución
@@ -159,7 +167,7 @@ en [`results/figures/`](results/figures/).
 
 \* Extrapoladas a partir de ~18 min de actividad normal: útiles para comparar, no como cifra absoluta.
 
-Conclusiones principales:
+Hallazgos principales:
 * Dentro de un mismo dataset los modelos entrenados rinden parecido (F1 0,78-0,89); la
   variación entre escenas (±0,15) es mayor que la diferencia entre modelos. Home_02 es la
   escena más difícil (F1 ≈ 0,5 en todos).
@@ -179,6 +187,18 @@ Demo del servicio (`results/demo/`, GRU entrenada solo con URFD sobre un vídeo 
 visto): caída en `Home_01/video_1` (etiqueta 5,7-6,5 s) → posible caída a los 5,9 s →
 pregunta a los 7,9 s → cancelada / alerta según la respuesta; ningún evento en la ADL
 `Coffee_room_02/video_66`.
+
+**Conclusión: qué modelo usar**
+
+| Situación | Recomendación |
+|---|---|
+| Casa o cámara nueva (caso real) | **GRU + aumento de datos + confirmación de inactividad**: mejor generalización (0,83 / 0,63), robusta a oclusiones (0,77), 6,6 falsas alarmas/h |
+| Muebles que tapan a la persona | GRU o ST-GCN (≈ 0,8 con las piernas ocultas); la ST-GCN generaliza algo peor y deja más falsas alarmas |
+| Misma casa y cámara que el entrenamiento | Random Forest o SVM: igual rendimiento (0,83-0,89), más ligeros, pero frágiles fuera de dominio |
+| Sin datos para entrenar | Reglas, solo como referencia (0,54-0,81) |
+
+Para reducir falsas alarmas, la decisión temporal (persistencia + confirmación) importa más
+que el modelo elegido.
 
 ## Privacidad
 
