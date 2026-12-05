@@ -43,7 +43,7 @@ referencias) está en [`docs/metodologia.md`](docs/metodologia.md).
 ├── docs/metodologia.md         justificación, resultados y conclusiones
 ├── data/README.md              origen de los datos y licencias
 ├── results/                    tablas (csv, summary.md) y figuras generadas
-├── poster/                     póster A2 (PDF + fuente HTML + figuras)
+├── poster/                     póster A2 (PDF)
 └── REFERENCIAS.md              bibliografía y fuentes de datos (enlazado por el QR del póster)
 ```
 
@@ -209,7 +209,7 @@ que el modelo elegido.
 ## Referencias
 
 Bibliografía principal, fuentes de los datos y licencias en [`REFERENCIAS.md`](REFERENCIAS.md)
-(es la página a la que lleva el código QR del póster). El póster está en [`poster/`](poster/).
+(es la página a la que lleva el código QR del póster). El póster está en [`poster/poster.pdf`](poster/poster.pdf).
 
 ## Licencia y citas
 
