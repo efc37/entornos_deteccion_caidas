@@ -40,7 +40,6 @@ referencias) está en [`docs/metodologia.md`](docs/metodologia.md).
 │   └── service/
 │       ├── fall_service.py     máquina de estados del servicio
 │       └── demo_service.py     demo sobre secuencias o con webcam
-├── tests/test_pipeline.py      pruebas automáticas
 ├── docs/metodologia.md         justificación, resultados y conclusiones
 ├── data/README.md              origen de los datos y licencias
 ├── results/                    tablas (csv, summary.md) y figuras generadas
@@ -63,7 +62,6 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 # 3) Comprobación
 python -c "import torch; print(torch.cuda.is_available())"   # debe imprimir True
-python -m pytest -q                                          # pruebas con datos sintéticos
 ```
 
 También vale un `venv` normal (`python -m venv .venv` y `.venv\Scripts\activate`).

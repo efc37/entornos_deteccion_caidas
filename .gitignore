@@ -228,5 +228,3 @@ results_synthetic/
 *.pt
 *.joblib
 yolov8*-pose.pt
-
-tests/
