@@ -3,6 +3,8 @@
 Entornos Inteligentes (AAL) · Universidad de Alicante · Práctica 3, grupo 3
 Joël Expósito · Elena Fernández · Alejandro Operé
 
+**Repositorio:** https://github.com/efc37/entornos_deteccion_caidas
+
 Servicio de una **casa que te cuida** que detecta posibles caídas en una habitación a
 partir de la **pose (esqueleto)** extraída localmente con YOLOv8-Pose. Las distingue de
 actividades cotidianas con un **modelo temporal** (GRU / ST-GCN), reduce las falsas
